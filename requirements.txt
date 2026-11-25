@@ -1,0 +1,25 @@
+﻿--extra-index-url https://download.pytorch.org/whl/cu130
+
+fastapi==0.165.0
+uvicorn==0.54.0
+
+torch==2.14.1+cu130
+torchvision==0.29.1+cu130
+anomalib==2.7.1
+
+opencv-python-headless==5.1.0.95
+scikit-learn==1.9.1
+Pillow==13.0.0
+numpy==2.4.6
+pandas==3.1.1
+joblib==1.6.0
+
+google-auth==2.63.1
+pydantic==2.14.4
+requests==2.34.2
+starlette==1.10.0
+truststore==0.10.5
+
+# Required by FastAPI file/form uploads and Starlette sessions
+python-multipart
+itsdangerous

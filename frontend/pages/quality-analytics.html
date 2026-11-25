@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quality Analytics | PROMETHEUS-X</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>PROMETHEUS-X</h2>
+                <p>INDUSTRIAL INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-link">Dashboard</a>
+            <a href="live-inspection.html" class="nav-link">Live Inspection</a>
+            <a href="inspection-records.html" class="nav-link">Inspection Records</a>
+            <a href="quality-analytics.html" class="nav-link active">Quality Analytics</a>
+            <a href="anomaly-alerts.html" class="nav-link">Anomaly Alerts</a>
+        </div>
+
+        <div class="menu-group">
+            <p class="menu-heading">MANAGEMENT</p>
+
+            <a href="audit-trail.html" class="nav-link">Audit Trail</a>
+            <a href="employee-management.html" class="nav-link">Employee Management</a>
+            <a href="security-access.html" class="nav-link">Security & Access</a>
+        </div>
+
+        <div class="menu-group">
+            <p class="menu-heading">SYSTEM</p>
+
+            <a href="model-performance.html" class="nav-link">Model Performance</a>
+            <a href="distribution-shift.html" class="nav-link">Distribution Shift Monitor</a>
+            <a href="system-settings.html" class="nav-link">System Settings</a>
+            <a href="my-profile.html" class="nav-link">My Profile</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Industrial Quality Platform</p>
+            <a href="../login.html" class="nav-link">Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Quality Analytics</h1>
+                <p>Production quality insights and performance analysis</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    Analytics Dashboard
+                </span>
+
+                <div class="profile-circle">A</div>
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Quality Overview</h2>
+                    <p>Monitor inspection performance and product quality</p>
+                </div>
+            </div>
+
+
+            <!-- KPI CARDS -->
+            <div class="record-summary">
+
+                <div class="record-stat">
+                    <span>Total Inspections</span>
+                    <h3 id="analyticsTotal">0</h3>
+                    <p class="analytics-subtext">Live backend data</p>
+                </div>
+
+                <div class="record-stat">
+                    <span>Normal Products</span>
+                    <h3 id="analyticsNormal">0</h3>
+                    <p class="analytics-subtext">Live backend data</p>
+                </div>
+
+                <div class="record-stat">
+                    <span>Anomalies Detected</span>
+                    <h3 id="analyticsAnomalies">0</h3>
+                    <p class="analytics-subtext">Live backend data</p>
+                </div>
+
+                <div class="record-stat">
+                    <span>Defect Rate</span>
+                    <h3 id="analyticsDefectRate">0.00%</h3>
+                    <p class="analytics-subtext">Live backend data</p>
+                </div>
+
+            </div>
+
+
+            <!-- CHART SECTION -->
+            <div class="analytics-grid">
+
+                <!-- INSPECTION TREND -->
+                <section class="panel analytics-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Inspection Trend</h3>
+                            <p>Inspection activity over the last seven days</p>
+                        </div>
+                    </div>
+
+                   <div class="chart-placeholder">
+    <canvas id="inspectionTrendChart"></canvas>
+</div>
+                </section>
+
+
+                <!-- QUALITY DISTRIBUTION -->
+                <section class="panel analytics-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Quality Distribution</h3>
+                            <p>Normal and anomalous products</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-placeholder">
+    <canvas id="qualityChart"></canvas>
+</div>
+
+                </section>
+
+
+                <!-- SEVERITY DISTRIBUTION -->
+                <section class="panel analytics-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Defect Severity</h3>
+                            <p>Distribution of detected anomalies</p>
+                        </div>
+                    </div>
+
+                    <div class="severity-list">
+
+                        <div class="severity-item">
+                            <div>
+                                <span>High Severity</span>
+                                <strong id="severityHigh">0</strong>
+                            </div>
+                            <div class="severity-track">
+                                <div class="severity-fill high-fill" id="severityHighBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="severity-item">
+                            <div>
+                                <span>Medium Severity</span>
+                                <strong id="severityMedium">0</strong>
+                            </div>
+                            <div class="severity-track">
+                                <div class="severity-fill medium-fill" id="severityMediumBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="severity-item">
+                            <div>
+                                <span>Low Severity</span>
+                                <strong id="severityLow">0</strong>
+                            </div>
+                            <div class="severity-track">
+                                <div class="severity-fill low-fill" id="severityLowBar" style="width: 0%;"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- CATEGORY ANALYSIS -->
+                <section class="panel analytics-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Product Category Analysis</h3>
+                            <p>Live anomaly counts by inspected category</p>
+                        </div>
+                    </div>
+
+                    <div class="category-list" id="categoryList">
+                        <div class="category-item">
+                            <span>Screw (MVTec AD)</span>
+                            <strong>0</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <p class="records-note" id="analyticsNote">
+                Analytics are calculated from authenticated inspection history.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/analytics.js"></script>
+</body>
+</html>

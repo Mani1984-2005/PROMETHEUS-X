@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance | PROMETHEUS-X</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>PROMETHEUS-X</h2>
+            <span>Industrial Intelligence</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="menu-label">MAIN MENU</p>
+            <a href="../index.html" class="nav-link">Dashboard</a>
+            <a href="live-inspection.html" class="nav-link">Live Inspection</a>
+            <a href="inspection-records.html" class="nav-link">Inspection Records</a>
+            <a href="quality-analytics.html" class="nav-link">Quality Analytics</a>
+            <a href="anomaly-alerts.html" class="nav-link">Anomaly Alerts</a>
+
+            <p class="menu-label">MANAGEMENT</p>
+            <a href="audit-trail.html" class="nav-link">Audit Trail</a>
+            <a href="employee-management.html" class="nav-link">Employee Management</a>
+            <a href="security-access.html" class="nav-link">Security & Access</a>
+
+            <p class="menu-label">SYSTEM</p>
+            <a href="model-performance.html" class="nav-link">Model Performance</a>
+            <a href="distribution-shift.html" class="nav-link">Distribution Shift Monitor</a>
+            <a href="system-settings.html" class="nav-link">System Settings</a>
+            <a href="my-profile.html" class="nav-link">My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../login.html" class="nav-link">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Model Performance</h2>
+                <p>Evaluate anomaly detection model performance</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">System Active</span>
+                <div class="profile-circle">VM</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Model Evaluation Overview</h2>
+                    <p>Review detection accuracy, localization and inference speed.</p>
+                </div>
+            </div>
+
+            <div class="model-summary-grid">
+
+                <div class="model-summary-card">
+                    <h3>Image AUROC</h3>
+                    <div class="summary-number">96.8%</div>
+                    <p>Image-level anomaly discrimination</p>
+                </div>
+
+                <div class="model-summary-card">
+                    <h3>Pixel AUROC</h3>
+                    <div class="summary-number">94.2%</div>
+                    <p>Pixel-level anomaly localization</p>
+                </div>
+
+                <div class="model-summary-card">
+                    <h3>Precision</h3>
+                    <div class="summary-number">95.1%</div>
+                    <p>Correctness of positive predictions</p>
+                </div>
+
+                <div class="model-summary-card">
+                    <h3>Recall</h3>
+                    <div class="summary-number">93.7%</div>
+                    <p>Detected anomalies among actual anomalies</p>
+                </div>
+
+                <div class="model-summary-card">
+                    <h3>False Positive Rate</h3>
+                    <div class="summary-number">2.4%</div>
+                    <p>Normal samples incorrectly flagged</p>
+                </div>
+
+                <div class="model-summary-card">
+                    <h3>Inference Time</h3>
+                    <div class="summary-number">120 ms</div>
+                    <p>Average processing time per image</p>
+                </div>
+
+            </div>
+
+            <div class="model-details-grid">
+
+                <div class="panel model-info-panel">
+                    <h3>Model Information</h3>
+
+                    <div class="model-info-row">
+                        <span>Model Name</span>
+                        <strong>PROMETHEUS-X Anomaly Detector</strong>
+                    </div>
+
+                    <div class="model-info-row">
+                        <span>Model Version</span>
+                        <strong>v1.0.0</strong>
+                    </div>
+
+                    <div class="model-info-row">
+                        <span>Model Architecture</span>
+                        <strong>Feature-based Anomaly Detection</strong>
+                    </div>
+
+                    <div class="model-info-row">
+                        <span>Evaluation Dataset</span>
+                        <strong>Demo Dataset</strong>
+                    </div>
+
+                    <div class="model-info-row">
+                        <span>Last Evaluation</span>
+                        <strong>25 Nov 2026</strong>
+                    </div>
+                </div>
+
+                <div class="panel model-notes-panel">
+                    <h3>Performance Notes</h3>
+
+                    <p>
+                        Model metrics should be calculated using a separate
+                        evaluation dataset that was not used to build the
+                        normal reference bank or tune the model.
+                    </p>
+
+                    <p>
+                        Image-level AUROC measures image-level discrimination.
+                        Pixel-level AUROC measures localization performance.
+                    </p>
+
+                    <p>
+                        False positive rate and inference time should be
+                        monitored during real inspection workloads.
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="model-demo-note">
+                Demonstration metrics only. These values are not measured
+                results from the actual PROMETHEUS-X model.
+            </p>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            PROMETHEUS-X © 2026 | Industrial Anomaly Detection Platform
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/model.js"></script>
+
+</body>
+</html>

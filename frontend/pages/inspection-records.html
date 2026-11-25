@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inspection Records | PROMETHEUS-X</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>PROMETHEUS-X</h2>
+                <p>INDUSTRIAL INTELLIGENCE</p>
+            </div>
+        </div>
+
+        <div class="menu-group">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="../index.html" class="nav-link">Dashboard</a>
+            <a href="live-inspection.html" class="nav-link">Live Inspection</a>
+            <a href="inspection-records.html" class="nav-link active">Inspection Records</a>
+            <a href="quality-analytics.html" class="nav-link">Quality Analytics</a>
+            <a href="anomaly-alerts.html" class="nav-link">Anomaly Alerts</a>
+        </div>
+
+        <div class="menu-group">
+            <p class="menu-heading">MANAGEMENT</p>
+
+            <a href="audit-trail.html" class="nav-link">Audit Trail</a>
+            <a href="employee-management.html" class="nav-link">Employee Management</a>
+            <a href="security-access.html" class="nav-link">Security & Access</a>
+        </div>
+
+        <div class="menu-group">
+            <p class="menu-heading">SYSTEM</p>
+
+            <a href="model-performance.html" class="nav-link">Model Performance</a>
+            <a href="distribution-shift.html" class="nav-link">Distribution Shift Monitor</a>
+            <a href="system-settings.html" class="nav-link">System Settings</a>
+            <a href="my-profile.html" class="nav-link">My Profile</a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Industrial Quality Platform</p>
+            <a href="../login.html" class="nav-link">Logout</a>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Inspection Records</h1>
+                <p>View and manage previous product inspections</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    Inspection Ready
+                </span>
+
+                <div class="profile-circle">A</div>
+            </div>
+
+        </header>
+
+
+        <section class="page-content">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Inspection History</h2>
+                    <p>Complete history of industrial product inspections</p>
+                </div>
+
+            </div>
+
+
+            <!-- RECORD SUMMARY -->
+            <div class="record-summary">
+
+                <div class="record-stat">
+                    <span>Total Inspections</span>
+                    <h3 id="recordsTotal">0</h3>
+                </div>
+
+                <div class="record-stat">
+                    <span>Normal Products</span>
+                    <h3 id="recordsNormal">0</h3>
+                </div>
+
+                <div class="record-stat">
+                    <span>Anomalies Detected</span>
+                    <h3 id="recordsAnomalies">0</h3>
+                </div>
+
+                <div class="record-stat">
+                    <span>Pending Review</span>
+                    <h3 id="recordsPending">0</h3>
+                </div>
+
+            </div>
+
+
+            <!-- FILTERS -->
+            <section class="panel records-panel">
+
+                <div class="records-toolbar">
+
+                    <div>
+                        <h3>All Inspection Records</h3>
+                        <p>Live inspection history from the FastAPI backend</p>
+                    </div>
+
+                    <div class="record-filters">
+
+                        <input
+                            type="search"
+                            id="recordSearch"
+                            placeholder="Search product or inspection ID"
+                        >
+
+                        <select id="statusFilter">
+                            <option value="all">All Status</option>
+                            <option value="normal">Normal</option>
+                            <option value="anomaly">Anomaly</option>
+                            <option value="pending">Pending Review</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- RECORD TABLE -->
+                <div class="table-container">
+
+                    <table class="records-table">
+
+                        <thead>
+                            <tr>
+                                <th>Inspection ID</th>
+                                <th>Product ID</th>
+                                <th>Category</th>
+                                <th>Date & Time</th>
+                                <th>Status</th>
+                                <th>Severity</th>
+                                <th>Inspector</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="recordsTableBody">
+                            <tr>
+                                <td colspan="8" style="text-align:center;padding:25px;color:#78879A;">
+                                    Loading inspection records...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p class="records-note" id="recordsNote">
+                    Records are loaded from the authenticated PROMETHEUS-X backend.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/records.js"></script>
+
+</body>
+</html>

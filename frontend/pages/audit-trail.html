@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audit Trail | PROMETHEUS-X</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/pages.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>PROMETHEUS-X</h2>
+            <span>Industrial Intelligence</span>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <p class="menu-label">MAIN MENU</p>
+            <a href="../index.html" class="nav-link">Dashboard</a>
+            <a href="live-inspection.html" class="nav-link">Live Inspection</a>
+            <a href="inspection-records.html" class="nav-link">Inspection Records</a>
+            <a href="quality-analytics.html" class="nav-link">Quality Analytics</a>
+            <a href="anomaly-alerts.html" class="nav-link">Anomaly Alerts</a>
+
+            <p class="menu-label">MANAGEMENT</p>
+            <a href="audit-trail.html" class="nav-link">Audit Trail</a>
+            <a href="employee-management.html" class="nav-link">Employee Management</a>
+            <a href="security-access.html" class="nav-link">Security & Access</a>
+
+            <p class="menu-label">SYSTEM</p>
+            <a href="model-performance.html" class="nav-link">Model Performance</a>
+            <a href="distribution-shift.html" class="nav-link">Distribution Shift Monitor</a>
+            <a href="system-settings.html" class="nav-link">System Settings</a>
+            <a href="my-profile.html" class="nav-link">My Profile</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../login.html" class="nav-link">Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Audit Trail</h2>
+                <p>Monitor and review system activities</p>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">System Active</span>
+                <div class="profile-circle">VM</div>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Activity Overview</h2>
+                    <p>Track important actions performed across the platform.</p>
+                </div>
+            </div>
+
+            <div class="audit-summary-grid">
+
+                <div class="audit-summary-card">
+                    <h3>Total Activities</h3>
+                    <div class="summary-number">256</div>
+                </div>
+
+                <div class="audit-summary-card">
+                    <h3>Today's Activities</h3>
+                    <div class="summary-number">38</div>
+                </div>
+
+                <div class="audit-summary-card">
+                    <h3>Login Activities</h3>
+                    <div class="summary-number">24</div>
+                </div>
+
+                <div class="audit-summary-card">
+                    <h3>Security Events</h3>
+                    <div class="summary-number">3</div>
+                </div>
+
+            </div>
+
+            <div class="panel audit-panel">
+
+                <div class="audit-toolbar">
+                    <input
+                        type="text"
+                        id="auditSearch"
+                        placeholder="Search employee, activity or description..."
+                    >
+
+                    <select id="auditActionFilter">
+                        <option value="all">All Activities</option>
+                        <option value="login">Login</option>
+                        <option value="inspection">Inspection</option>
+                        <option value="report">Report Export</option>
+                        <option value="security">Security</option>
+                    </select>
+
+                    <input type="date" id="auditDateFilter">
+
+                    <button type="button" id="exportAuditBtn">
+                        Export PDF
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table audit-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Activity</th>
+                                <th>Description</th>
+                                <th>Date & Time</th>
+                                <th>IP Address</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="auditTableBody">
+
+                            <tr data-action="login">
+                                <td>Vishwa Mantri</td>
+                                <td>Login</td>
+                                <td>Employee logged into the platform</td>
+                                <td>25 Nov 2026, 09:15 AM</td>
+                                <td>192.168.1.10</td>
+                                <td><span class="status-badge status-normal">Success</span></td>
+                            </tr>
+
+                            <tr data-action="inspection">
+                                <td>Rahul Sharma</td>
+                                <td>Inspection</td>
+                                <td>Completed product inspection INS-1024</td>
+                                <td>25 Nov 2026, 09:32 AM</td>
+                                <td>192.168.1.12</td>
+                                <td><span class="status-badge status-normal">Success</span></td>
+                            </tr>
+
+                            <tr data-action="report">
+                                <td>Priya Nair</td>
+                                <td>Report Export</td>
+                                <td>Exported inspection report INS-1021</td>
+                                <td>25 Nov 2026, 10:05 AM</td>
+                                <td>192.168.1.14</td>
+                                <td><span class="status-badge status-normal">Success</span></td>
+                            </tr>
+
+                            <tr data-action="security">
+                                <td>Unknown User</td>
+                                <td>Security</td>
+                                <td>Unsuccessful access verification attempt</td>
+                                <td>25 Nov 2026, 10:20 AM</td>
+                                <td>192.168.1.25</td>
+                                <td><span class="status-badge status-anomaly">Failed</span></td>
+                            </tr>
+
+                            <tr data-action="login">
+                                <td>Meera Das</td>
+                                <td>Login</td>
+                                <td>Employee logged into the platform</td>
+                                <td>25 Nov 2026, 10:45 AM</td>
+                                <td>192.168.1.18</td>
+                                <td><span class="status-badge status-normal">Success</span></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="audit-note">
+                    Demonstration records only. Actual audit events must be
+                    recorded and stored securely by the backend.
+                </p>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            PROMETHEUS-X © 2026 | Industrial Anomaly Detection Platform
+        </footer>
+
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/audit.js"></script>
+
+</body>
+</html>

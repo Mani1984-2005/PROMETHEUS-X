@@ -1,0 +1,46 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials/
+
+# Local data and generated outputs
+/screw/
+datasets/
+bagel/
+cable/
+carrot/
+outputs/
+results/
+uploads/
+inspection_uploads/
+/screw/
+# Backups and local history copies
+frontend_backup/
+**/.git_frontend_history_preserved/
+
+# Frontend dependencies and local configuration
+node_modules/
+.vscode/
+.idea/
+
+# Logs and operating-system files
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local backup Python files
+*.backup.py
