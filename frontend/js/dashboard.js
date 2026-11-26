@@ -100,9 +100,16 @@ document.addEventListener("DOMContentLoaded", function () {
             const resultCell = document.createElement("td");
             const badge = document.createElement("span");
             const isAnomaly = inspection.is_anomaly === true;
-            badge.className =
-                "status-badge " + (isAnomaly ? "anomaly" : "normal");
-            badge.textContent = isAnomaly ? "Anomaly" : "Normal";
+            const needsReview = inspection.review &&
+                inspection.review.review_recommended === true;
+            badge.className = "status-badge " + (
+                needsReview ? "pending" : isAnomaly ? "anomaly" : "normal"
+            );
+            badge.textContent = needsReview
+                ? "Review Required"
+                : isAnomaly
+                    ? "Anomaly"
+                    : "Normal";
             resultCell.appendChild(badge);
 
             const timeCell = document.createElement("td");

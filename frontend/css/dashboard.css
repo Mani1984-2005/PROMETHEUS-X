@@ -3,325 +3,568 @@
    PROMETHEUS-X - DASHBOARD STYLES
 ===================================== */
 
-/* 1. Dashboard content */
+:root {
+    --dashboard-bg: #07111f;
+    --dashboard-surface: #101d2d;
+    --dashboard-surface-strong: #14243a;
+    --dashboard-border: rgba(151, 176, 204, 0.14);
+    --dashboard-text: #f4f8ff;
+    --dashboard-muted: #91a2b9;
+    --dashboard-blue: #3978c5;
+    --dashboard-cyan: #31c7d4;
+    --dashboard-violet: #7c6cf2;
+    --dashboard-teal: #24b5a5;
+    --dashboard-green: #28c18a;
+    --dashboard-amber: #f0a23a;
+    --dashboard-red: #f06c69;
+}
+
+body {
+    background:
+        radial-gradient(circle at 82% 8%, rgba(49, 199, 212, 0.07), transparent 20rem),
+        radial-gradient(circle at 18% 100%, rgba(124, 108, 242, 0.07), transparent 28rem),
+        var(--dashboard-bg);
+    color: var(--dashboard-text);
+}
+
+.app-container {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.sidebar {
+    position: relative;
+    z-index: 5;
+    width: 260px;
+    min-width: 260px;
+    min-height: 100vh;
+    background: linear-gradient(180deg, rgba(13, 25, 40, 0.98), rgba(8, 17, 31, 0.98));
+    border-right: 1px solid var(--dashboard-border);
+    box-shadow: 18px 0 50px rgba(2, 8, 18, 0.18);
+}
+
+.brand {
+    align-items: center;
+    margin-bottom: 34px;
+}
+
+.brand-icon {
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(49, 199, 212, 0.28);
+    border-radius: 13px;
+    background: linear-gradient(145deg, rgba(49, 199, 212, 0.16), rgba(57, 120, 197, 0.12));
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.06), 0 8px 24px rgba(49, 199, 212, 0.08);
+}
+
+.brand-icon svg {
+    width: 29px;
+    height: 29px;
+    fill: none;
+    stroke: #74c9da;
+    stroke-width: 1.5;
+}
+
+.brand-icon .brand-core {
+    fill: #31c7d4;
+    stroke: none;
+}
+
+.brand h2 {
+    color: var(--dashboard-text);
+}
+
+.brand p {
+    color: #71849e;
+}
+
+.menu-heading {
+    color: #657791;
+}
+
+.nav-link {
+    position: relative;
+    color: #9cabc0;
+    border: 1px solid transparent;
+}
+
+.nav-link::before {
+    content: "";
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border: 1px solid #667891;
+    border-radius: 2px;
+    transform: translateY(-50%) rotate(45deg);
+    transition: 180ms ease;
+}
+
+.nav-link {
+    padding-left: 28px;
+}
+
+.nav-link:hover {
+    background: rgba(49, 199, 212, 0.06);
+    color: #cfedf2;
+    border-color: rgba(49, 199, 212, 0.08);
+}
+
+.nav-link:hover::before {
+    border-color: var(--dashboard-cyan);
+    box-shadow: 0 0 10px rgba(49, 199, 212, 0.28);
+}
+
+.nav-link.active {
+    background: linear-gradient(90deg, rgba(57, 120, 197, 0.22), rgba(49, 199, 212, 0.05));
+    color: #dcefff;
+    border-color: rgba(91, 167, 218, 0.16);
+    box-shadow: inset 3px 0 #31c7d4;
+}
+
+.nav-link.active::before {
+    border-color: var(--dashboard-cyan);
+    background: var(--dashboard-cyan);
+    box-shadow: 0 0 12px rgba(49, 199, 212, 0.55);
+}
+
+.sidebar-bottom {
+    border-top-color: var(--dashboard-border);
+}
+
+.sidebar-profile-card {
+    background: linear-gradient(135deg, rgba(25, 42, 64, 0.8), rgba(14, 27, 44, 0.8));
+    border-color: var(--dashboard-border);
+}
+
+.sidebar-profile-card:hover {
+    background: linear-gradient(135deg, rgba(32, 54, 82, 0.95), rgba(16, 31, 50, 0.95));
+    border-color: rgba(49, 199, 212, 0.22);
+}
+
+.sidebar-profile-avatar {
+    background: linear-gradient(145deg, rgba(57, 120, 197, 0.24), rgba(49, 199, 212, 0.16));
+    color: #a9daf8;
+    border: 1px solid rgba(49, 199, 212, 0.18);
+}
+
+.sidebar-profile-info h4 {
+    color: var(--dashboard-text);
+}
+
+.sidebar-profile-info p {
+    color: var(--dashboard-muted);
+}
+
+.sidebar-profile-info span {
+    background: rgba(40, 193, 138, 0.12);
+    color: #62dab1;
+}
+
+.main-content {
+    min-height: 100vh;
+    background: transparent;
+}
+
+.topbar {
+    min-height: 64px;
+    padding: 4px 0 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--dashboard-border);
+}
+
+.topbar h1 {
+    color: var(--dashboard-text);
+    letter-spacing: -0.035em;
+}
+
+.topbar p {
+    color: var(--dashboard-muted);
+}
+
+.topbar-right {
+    gap: 12px;
+}
+
+.system-status {
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(40, 193, 138, 0.15);
+    border-radius: 9px;
+    background: rgba(40, 193, 138, 0.06);
+    color: #67d9af;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: #4ad09e;
+    box-shadow: 0 0 0 4px rgba(74, 208, 158, 0.09), 0 0 14px rgba(74, 208, 158, 0.38);
+}
+
+.profile-circle {
+    border: 1px solid rgba(49, 199, 212, 0.2);
+    background: linear-gradient(145deg, #1a3856, #18253a);
+    color: #d8efff;
+    box-shadow: 0 8px 22px rgba(3, 12, 24, 0.24);
+    cursor: pointer;
+    text-decoration: none;
+}
+
 .dashboard-content {
     width: 100%;
 }
 
-/* 2. KPI cards layout */
+.section-heading {
+    margin-bottom: 16px;
+}
+
+.section-heading h2 {
+    color: var(--dashboard-text);
+    letter-spacing: -0.02em;
+}
+
+.section-heading p {
+    color: var(--dashboard-muted);
+}
+
+.date-label {
+    background: rgba(49, 199, 212, 0.06);
+    border-color: rgba(49, 199, 212, 0.14);
+    color: #82cbd7;
+}
+
+.date-label::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: var(--dashboard-cyan);
+    box-shadow: 0 0 10px rgba(49, 199, 212, 0.7);
+    vertical-align: 1px;
+}
+
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
-    margin-bottom: 24px;
-}
-
-/* 3. Individual KPI card */
-.kpi-card {
-    background: #FFFFFF;
-    border: 1px solid #E6ECF3;
-    border-radius: 14px;
-    padding: 20px;
-    box-shadow: 0 3px 15px rgba(38, 55, 74, 0.04);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.kpi-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 20px rgba(38, 55, 74, 0.08);
-}
-
-.kpi-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #78879A;
-    font-size: 13px;
-    font-weight: 500;
-}
-
-.kpi-card h3 {
-    font-size: 29px;
-    font-weight: 700;
-    color: #26374A;
-    margin: 13px 0 4px;
-}
-
-.kpi-card p {
-    font-size: 12px;
-    color: #8997A8;
-}
-
-/* 4. KPI icon circles */
-.kpi-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    font-weight: 700;
-}
-
-.blue-icon {
-    background: #E4EFFC;
-    color: #3978C5;
-}
-
-.green-icon {
-    background: #E3F5ED;
-    color: #249B72;
-}
-
-.red-icon {
-    background: #FCEAE8;
-    color: #E36B65;
-}
-
-.orange-icon {
-    background: #FFF2DF;
-    color: #E6A23C;
-}
-
-/* 5. Lower dashboard layout */
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: 1.4fr 1fr;
-    grid-template-areas:
-        "tests defects"
-        "health performance";
-    gap: 18px;
-}
-
-/* 6. Common panel design */
-.panel {
-    background: #FFFFFF;
-    border: 1px solid #E6ECF3;
-    border-radius: 14px;
-    padding: 19px;
-    box-shadow: 0 3px 15px rgba(38, 55, 74, 0.04);
-    min-width: 0;
-}
-
-.recent-tests {
-    grid-area: tests;
-}
-
-.recent-defects {
-    grid-area: defects;
-}
-
-.system-health {
-    grid-area: health;
-}
-
-.model-performance {
-    grid-area: performance;
-}
-
-/* 7. Panel headings */
-.panel-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    gap: 16px;
     margin-bottom: 18px;
 }
 
+.kpi-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 128px;
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.035), transparent 55%),
+        var(--dashboard-surface);
+    border: 1px solid var(--dashboard-border);
+    border-radius: 16px;
+    padding: 17px 18px;
+    box-shadow: 0 14px 34px rgba(2, 8, 18, 0.16), inset 0 1px rgba(255, 255, 255, 0.025);
+    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.kpi-card::after {
+    content: "";
+    position: absolute;
+    right: -38px;
+    bottom: -58px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    opacity: 0.12;
+    filter: blur(2px);
+}
+
+.kpi-card:nth-child(1)::after {
+    background: var(--dashboard-blue);
+}
+
+.kpi-card:nth-child(2)::after {
+    background: var(--dashboard-teal);
+}
+
+.kpi-card:nth-child(3)::after {
+    background: var(--dashboard-red);
+}
+
+.kpi-card:nth-child(4)::after {
+    background: var(--dashboard-violet);
+}
+
+.kpi-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(49, 199, 212, 0.24);
+    box-shadow: 0 18px 38px rgba(2, 8, 18, 0.24), 0 0 24px rgba(49, 199, 212, 0.035);
+}
+
+.kpi-top {
+    color: var(--dashboard-muted);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+}
+
+.kpi-card h3 {
+    color: var(--dashboard-text);
+    font-size: 31px;
+    line-height: 1;
+    margin: 14px 0 7px;
+    letter-spacing: -0.04em;
+}
+
+.kpi-card p {
+    color: #7f91a8;
+}
+
+.kpi-icon {
+    width: 38px;
+    height: 38px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+}
+
+.kpi-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.blue-icon {
+    background: linear-gradient(145deg, rgba(57, 120, 197, 0.22), rgba(49, 199, 212, 0.10));
+    color: #72baf5;
+    border-color: rgba(86, 165, 219, 0.16);
+}
+
+.green-icon {
+    background: linear-gradient(145deg, rgba(40, 193, 138, 0.20), rgba(36, 181, 165, 0.08));
+    color: #60dab1;
+    border-color: rgba(40, 193, 138, 0.16);
+}
+
+.red-icon {
+    background: linear-gradient(145deg, rgba(240, 108, 105, 0.19), rgba(240, 162, 58, 0.07));
+    color: #ff928e;
+    border-color: rgba(240, 108, 105, 0.16);
+}
+
+.orange-icon {
+    background: linear-gradient(145deg, rgba(124, 108, 242, 0.21), rgba(49, 199, 212, 0.08));
+    color: #aaa1ff;
+    border-color: rgba(124, 108, 242, 0.18);
+}
+
+.dashboard-grid {
+    grid-template-columns: 1.45fr 1fr;
+    grid-template-areas:
+        "tests defects"
+        "health performance";
+    gap: 16px;
+}
+
+.panel {
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.026), transparent 62%),
+        var(--dashboard-surface);
+    border: 1px solid var(--dashboard-border);
+    border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(2, 8, 18, 0.14), inset 0 1px rgba(255, 255, 255, 0.022);
+}
+
+.panel-heading {
+    margin-bottom: 12px;
+}
+
 .panel-heading h3 {
-    font-size: 16px;
-    font-weight: 650;
-    color: #26374A;
+    color: var(--dashboard-text);
 }
 
 .panel-heading p {
-    font-size: 12px;
-    color: #8997A8;
-    margin-top: 3px;
+    color: var(--dashboard-muted);
 }
 
 .panel-heading a {
-    color: #3978C5;
-    font-size: 12px;
-    font-weight: 600;
-    text-decoration: none;
+    color: #66bdd3;
+    transition: color 180ms ease;
 }
 
 .panel-heading a:hover {
-    text-decoration: underline;
+    color: #9de9f3;
 }
 
-/* 8. Recent tests table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
 table {
     width: 100%;
+    min-width: 520px;
     border-collapse: collapse;
-    text-align: left;
 }
 
 th {
-    font-size: 11px;
-    font-weight: 600;
-    color: #8997A8;
-    padding: 10px 8px;
-    border-bottom: 1px solid #E6ECF3;
+    color: #71849c;
+    border-bottom-color: var(--dashboard-border);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 td {
-    font-size: 12px;
-    color: #536477;
-    padding: 13px 8px;
-    border-bottom: 1px solid #F0F3F7;
+    color: #c8d3e2;
+    border-bottom-color: rgba(151, 176, 204, 0.08);
 }
 
-tbody tr:last-child td {
-    border-bottom: none;
+td a {
+    color: #86bfe2;
+    text-decoration: none;
+}
+
+td a:hover {
+    color: #bcdef4;
+}
+
+tbody tr {
+    transition: background 160ms ease;
 }
 
 tbody tr:hover {
-    background: #F8FAFD;
+    background: rgba(49, 199, 212, 0.035);
 }
 
-/* 9. Inspection result badges */
 .status-badge {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 999px;
     font-size: 11px;
     font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+    vertical-align: middle;
 }
 
-.normal {
-    background: #E3F5ED;
-    color: #249B72;
+.status-badge.normal {
+    background: rgba(40, 193, 138, 0.12);
+    color: #63dab1;
+    border: 1px solid rgba(40, 193, 138, 0.16);
 }
 
-.anomaly {
-    background: #FCEAE8;
-    color: #D65C56;
+.status-badge.anomaly {
+    background: rgba(240, 108, 105, 0.12);
+    color: #ff9692;
+    border: 1px solid rgba(240, 108, 105, 0.16);
 }
 
-.review {
-    background: #FFF2DF;
-    color: #C58A2D;
+.status-badge.review,
+.status-badge.pending {
+    background: rgba(240, 162, 58, 0.12);
+    color: #f3b66a;
+    border: 1px solid rgba(240, 162, 58, 0.16);
 }
 
-/* 10. Recent defects */
 .defect-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid #F0F3F7;
-}
-
-.defect-item:last-child {
-    border-bottom: none;
+    border-bottom-color: rgba(151, 176, 204, 0.08);
 }
 
 .defect-indicator {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
+    width: 8px;
+    height: 36px;
+    border-radius: 999px;
 }
 
 .red-bg {
-    background: #E36B65;
+    background: var(--dashboard-red);
+    box-shadow: 0 0 14px rgba(240, 108, 105, 0.34);
 }
 
 .orange-bg {
-    background: #E6A23C;
+    background: var(--dashboard-amber);
+    box-shadow: 0 0 14px rgba(240, 162, 58, 0.30);
 }
 
-.defect-info {
-    flex: 1;
-    min-width: 0;
+.blue-bg {
+    background: var(--dashboard-cyan);
+    box-shadow: 0 0 14px rgba(49, 199, 212, 0.30);
 }
 
 .defect-info h4 {
-    font-size: 13px;
-    font-weight: 600;
-    color: #34465A;
+    color: #dbe5f2;
 }
 
-.defect-info p {
-    font-size: 11px;
-    color: #8997A8;
-    margin-top: 3px;
-}
-
+.defect-info p,
 .defect-time {
-    font-size: 10px;
-    color: #8997A8;
-    white-space: nowrap;
+    color: #7f91a8;
 }
 
-/* 11. System health */
 .health-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 12px 3px;
-    border-bottom: 1px solid #F0F3F7;
-    color: #536477;
-    font-size: 13px;
-}
-
-.health-item:last-child {
-    border-bottom: none;
+    color: #adbad0;
+    border-bottom-color: rgba(151, 176, 204, 0.08);
 }
 
 .health-status {
-    color: #249B72;
-    font-size: 12px;
-    font-weight: 600;
-}
-
-/* 12. Model performance */
-.performance-value {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin: 14px 0;
+    color: #62d0a5;
 }
 
 .performance-value h2 {
-    color: #3978C5;
-    font-size: 32px;
-    font-weight: 700;
+    color: #72cce0;
 }
 
 .performance-value span {
-    color: #8997A8;
-    font-size: 12px;
+    color: var(--dashboard-muted);
 }
 
 .performance-bar {
-    width: 100%;
-    height: 9px;
-    background: #EAF0F7;
-    border-radius: 20px;
-    overflow: hidden;
+    height: 7px;
+    background: rgba(151, 176, 204, 0.11);
 }
 
 .performance-bar div {
-    width: 96.8%;
-    height: 100%;
-    background: #3978C5;
-    border-radius: 20px;
-}
-
-.performance-footer {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 15px;
-    font-size: 12px;
+    background: linear-gradient(90deg, var(--dashboard-blue), var(--dashboard-cyan));
+    box-shadow: 0 0 14px rgba(49, 199, 212, 0.25);
 }
 
 .performance-footer span {
-    color: #8997A8;
+    color: var(--dashboard-muted);
 }
 
 .performance-footer strong {
-    color: #34465A;
+    color: #cbd8e8;
+}
+
+.dashboard-footer {
+    color: #61728a;
+}
+
+.nav-link:focus-visible,
+.sidebar-profile-card:focus-visible,
+.profile-circle:focus-visible,
+.panel-heading a:focus-visible,
+td a:focus-visible {
+    outline: 2px solid var(--dashboard-cyan);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kpi-card,
+    .nav-link,
+    .nav-link::before,
+    .panel-heading a,
+    tbody tr {
+        transition-duration: 0.01ms;
+    }
+
+    .kpi-card:hover {
+        transform: none;
+    }
 }

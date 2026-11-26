@@ -19,7 +19,7 @@
     }
 
     .nav-link {
-        padding: 8px 10px;
+        padding: 8px 10px 8px 28px;
         margin-bottom: 2px;
     }
 
@@ -113,15 +113,51 @@
     .sidebar {
         width: 100%;
         min-width: 0;
-        padding: 15px;
+        min-height: auto;
+        max-height: none;
+        padding: 14px;
+        border-right: none;
+        border-bottom: 1px solid var(--dashboard-border);
     }
 
     .brand {
-        margin-bottom: 15px;
+        margin-bottom: 12px;
     }
 
     .menu-group {
-        margin-bottom: 12px;
+        margin-bottom: 10px;
+    }
+
+    .menu-heading {
+        margin-bottom: 6px;
+    }
+
+    .nav-link {
+        display: inline-flex;
+        align-items: center;
+        width: auto;
+        margin: 3px 4px 3px 0;
+        padding: 8px 10px 8px 24px;
+    }
+
+    .nav-link::before {
+        left: 10px;
+    }
+
+    .sidebar-bottom {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 8px;
+        padding-top: 10px;
+    }
+
+    .sidebar-profile-card {
+        margin-bottom: 0;
+    }
+
+    .sidebar-bottom > .nav-link {
+        margin: 0;
     }
 
     .main-content {
@@ -146,7 +182,7 @@
     }
 
     .kpi-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .dashboard-grid {
@@ -156,5 +192,51 @@
     .section-heading {
         align-items: flex-start;
         gap: 10px;
+    }
+
+    .table-container table {
+        min-width: 480px;
+    }
+}
+
+@media (max-width: 480px) {
+    .topbar {
+        flex-direction: column;
+    }
+
+    .topbar-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .kpi-card {
+        min-height: 118px;
+    }
+
+    .section-heading {
+        flex-direction: column;
+    }
+
+    .date-label {
+        align-self: flex-start;
+    }
+
+    .sidebar-profile-info h4 {
+        max-width: 130px;
+    }
+
+    .sidebar-profile-card {
+        padding: 10px;
+    }
+
+    .sidebar-profile-avatar {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        font-size: 16px;
     }
 }

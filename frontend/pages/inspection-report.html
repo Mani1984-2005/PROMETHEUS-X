@@ -171,7 +171,7 @@
                 <div class="report-info-grid">
 
                     <div>
-                        <span>Anomaly Status</span>
+                        <span>PatchCore Classification</span>
                         <strong id="reportAnomaly">Normal</strong>
                     </div>
 
@@ -181,7 +181,7 @@
                     </div>
 
                     <div>
-                        <span>Confidence</span>
+                        <span>Experimental Anomaly Probability</span>
                         <strong id="reportConfidence">--</strong>
                     </div>
 
@@ -198,6 +198,11 @@
                     <div>
                         <span>Drift Status</span>
                         <strong id="reportDrift">Not Available</strong>
+                    </div>
+
+                    <div>
+                        <span>Severity Method</span>
+                        <strong id="reportSeverityReason">Not available</strong>
                     </div>
 
                 </div>
@@ -225,6 +230,22 @@
 
                         <div class="report-image-placeholder" id="reportHeatmapImage">
                             <span>Loading AI-generated heatmap...</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4>Defect Overlay</h4>
+
+                        <div class="report-image-placeholder" id="reportOverlayImage">
+                            <span>Loading predicted-region overlay...</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4>Binary Predicted Mask</h4>
+
+                        <div class="report-image-placeholder" id="reportMaskImage">
+                            <span>Loading predicted mask...</span>
                         </div>
                     </div>
 

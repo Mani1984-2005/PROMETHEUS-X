@@ -1,4 +1,6 @@
 
+import json
+import logging
 from pathlib import Path
 from uuid import uuid4
 
@@ -19,7 +21,16 @@ from backend.app.services.distribution_shift_service import (
     detect_distribution_shift,
 )
 from backend.app.services.review_service import (
+    REVIEW_MARGIN,
+    REVIEW_REFERENCE_THRESHOLD,
     classify_inspection,
+)
+from backend.app.services.visualization_service import (
+    colorize_anomaly_map,
+    create_defect_overlay,
+    inspect_anomaly_map,
+    resize_anomaly_map,
+    resize_binary_mask,
 )
 
 
@@ -40,6 +51,43 @@ CHECKPOINT_PATH = (
 )
 
 HEATMAP_DIR = PROJECT_ROOT / "outputs" / "heatmaps"
+LOGGER = logging.getLogger(__name__)
+
+
+def _threshold_diagnostic(model, prediction, threshold_name):
+    post_processor = getattr(model, "post_processor", None)
+    candidates = (
+        (f"prediction.{threshold_name}", prediction),
+        (f"model.post_processor.{threshold_name}", post_processor),
+        (f"model.{threshold_name}", model),
+    )
+
+    for source, owner in candidates:
+        if owner is None:
+            continue
+
+        value = getattr(owner, threshold_name, None)
+        if value is None:
+            continue
+
+        value = getattr(value, "value", value)
+        if hasattr(value, "detach"):
+            value = value.detach().cpu().numpy()
+
+        try:
+            values = np.asarray(value)
+            if values.size == 1 and np.isfinite(values).all():
+                return {
+                    "value": float(values.reshape(-1)[0]),
+                    "source": source,
+                }
+        except (TypeError, ValueError):
+            continue
+
+    return {
+        "value": None,
+        "source": "not exposed by the loaded model output",
+    }
 
 
 class AnomalyModelService:
@@ -102,46 +150,62 @@ class AnomalyModelService:
             .item()
         )
 
-        anomaly_map = (
+        raw_anomaly_map = (
             prediction.anomaly_map.detach()
             .cpu()
             .squeeze()
             .numpy()
         )
+        raw_anomaly_map, map_diagnostics = inspect_anomaly_map(
+            raw_anomaly_map
+        )
+        map_diagnostics["thresholds"] = {
+            "pixel": _threshold_diagnostic(
+                self.model,
+                prediction,
+                "pixel_threshold",
+            ),
+            "image": _threshold_diagnostic(
+                self.model,
+                prediction,
+                "image_threshold",
+            ),
+            "mask_source": "prediction.pred_mask (Anomalib postprocessor)",
+            "classification_source": "prediction.pred_label",
+            "review_reference": REVIEW_REFERENCE_THRESHOLD,
+            "review_margin": REVIEW_MARGIN,
+        }
+        LOGGER.info(
+            "PatchCore anomaly-map diagnostics: %s",
+            json.dumps(map_diagnostics, sort_keys=True),
+        )
 
-        mask = (
+        raw_mask = (
             prediction.pred_mask.detach()
             .cpu()
             .squeeze()
             .numpy()
-            .astype(np.uint8)
         )
 
         height, width = original.shape[:2]
 
-        # Resize anomaly map to original image dimensions.
-        anomaly_map = cv2.resize(
-            anomaly_map.astype(np.float32),
-            (width, height),
-            interpolation=cv2.INTER_LINEAR,
+        anomaly_map = resize_anomaly_map(
+            raw_anomaly_map,
+            width,
+            height,
+        )
+        mask = resize_binary_mask(
+            raw_mask,
+            width,
+            height,
         )
 
-        # Resize binary mask to original image dimensions.
-        mask = cv2.resize(
-            mask,
-            (width, height),
-            interpolation=cv2.INTER_NEAREST,
-        )
-
-        # Generate anomaly heatmap.
-        heatmap_uint8 = (
-            np.clip(anomaly_map, 0, 1) * 255
-        ).astype(np.uint8)
-
-        heatmap = cv2.applyColorMap(
-            heatmap_uint8,
-            cv2.COLORMAP_JET,
-        )
+        # A fixed 0-1 scale avoids per-image contrast stretching.
+        heatmap = colorize_anomaly_map(anomaly_map)
+        map_diagnostics["display_dimensions"] = {
+            "height": int(height),
+            "width": int(width),
+        }
 
         # Convert original RGB image to BGR for OpenCV.
         original_bgr = cv2.cvtColor(
@@ -149,17 +213,15 @@ class AnomalyModelService:
             cv2.COLOR_RGB2BGR,
         )
 
-        # Generate heatmap overlay.
-        overlay = cv2.addWeighted(
+        # Color only pixels selected by Anomalib's predicted mask.
+        overlay = create_defect_overlay(
             original_bgr,
-            0.55,
             heatmap,
-            0.45,
-            0,
+            mask,
         )
 
         # Generate binary segmentation mask.
-        mask_image = mask * 255
+        mask_image = mask.astype(np.uint8) * 255
 
         # Prepare output directory.
         HEATMAP_DIR.mkdir(
@@ -227,6 +289,8 @@ class AnomalyModelService:
         review = classify_inspection(
             score,
             distribution_shift,
+            is_anomaly,
+            anomaly_probability=anomaly_probability,
         )
 
         return {
@@ -236,6 +300,7 @@ class AnomalyModelService:
             "anomaly_score": score,
             "calibrated_anomaly_probability": anomaly_probability,
             "is_anomaly": is_anomaly,
+            "anomaly_map_diagnostics": map_diagnostics,
 
             "distribution_shift": distribution_shift,
             "review": review,

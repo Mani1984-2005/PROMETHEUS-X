@@ -16,6 +16,40 @@ document.addEventListener("DOMContentLoaded", function () {
 
     let selectedImage = null;
     let currentImageURL = null;
+    let activeRequestId = 0;
+
+    function setPlaceholder(title, message) {
+        const heading = resultPlaceholder.querySelector("h4");
+        const description = resultPlaceholder.querySelector("p");
+        if (heading) heading.textContent = title;
+        if (description) description.textContent = message;
+    }
+
+    function clearInspectionResults() {
+        resultPlaceholder.hidden = false;
+        resultDetails.hidden = true;
+        setPlaceholder(
+            "Awaiting Inspection",
+            "Upload a product image and start inspection to view the analysis."
+        );
+
+        const imageSection = document.getElementById("aiImageResults");
+        if (imageSection) imageSection.remove();
+
+        [
+            "resultStatus",
+            "resultModelClass",
+            "resultSeverity",
+            "resultConfidence",
+            "resultScore",
+            "resultAffectedArea",
+            "resultSeverityDetails",
+            "resultReviewReason"
+        ].forEach(function (id) {
+            const element = document.getElementById(id);
+            if (element) element.textContent = "--";
+        });
+    }
 
     // Ensure the API connection is loaded.
     if (!window.PrometheusAPI) {
@@ -30,10 +64,28 @@ document.addEventListener("DOMContentLoaded", function () {
     if (productImage) {
 
         productImage.addEventListener("change", function () {
-
             const file = productImage.files[0];
+            activeRequestId += 1;
+            selectedImage = null;
 
-            if (!file) return;
+            if (currentImageURL) {
+                URL.revokeObjectURL(currentImageURL);
+                currentImageURL = null;
+            }
+
+            imagePreview.textContent = "";
+            clearInspectionResults();
+
+            if (inspectButton) {
+                inspectButton.disabled = false;
+                inspectButton.textContent = "Start Inspection";
+            }
+
+            if (!file) {
+                imageStatus.textContent = "No image selected";
+                imageStatus.style.color = "";
+                return;
+            }
 
             const allowedTypes = [
                 "image/jpeg",
@@ -42,26 +94,22 @@ document.addEventListener("DOMContentLoaded", function () {
             ];
 
             if (!allowedTypes.includes(file.type)) {
-                alert("Please select a JPG, PNG or WEBP image.");
+                imageStatus.textContent =
+                    "Please select a JPG, PNG or WEBP image.";
+                imageStatus.style.color = "#d9534f";
                 productImage.value = "";
                 return;
             }
 
             if (file.size > 10 * 1024 * 1024) {
-                alert("Image size must be less than 10 MB.");
+                imageStatus.textContent = "Image size must be less than 10 MB.";
+                imageStatus.style.color = "#d9534f";
                 productImage.value = "";
                 return;
             }
 
             selectedImage = file;
-
-            if (currentImageURL) {
-                URL.revokeObjectURL(currentImageURL);
-            }
-
             currentImageURL = URL.createObjectURL(file);
-
-            imagePreview.innerHTML = "";
 
             const previewImage = document.createElement("img");
             previewImage.src = currentImageURL;
@@ -129,7 +177,10 @@ document.addEventListener("DOMContentLoaded", function () {
             image.style.background = "#f4f4f4";
 
             image.onerror = function () {
-                card.remove();
+                image.remove();
+                const message = document.createElement("p");
+                message.textContent = item.title + " could not be loaded.";
+                card.appendChild(message);
             };
 
             card.appendChild(heading);
@@ -145,51 +196,82 @@ document.addEventListener("DOMContentLoaded", function () {
         resultPlaceholder.hidden = true;
         resultDetails.hidden = false;
 
-        const status = inspection.is_anomaly
+        const review = inspection.review || {};
+        const isAnomaly = inspection.is_anomaly === true;
+        const status = review.review_recommended === true
+            ? "Review Required"
+            : isAnomaly
             ? "Anomaly Detected"
-            : "No Anomaly Detected";
+            : "Normal";
 
         document.getElementById("resultStatus").textContent = status;
+        document.getElementById("resultModelClass").textContent =
+            isAnomaly ? "Anomaly" : "Normal";
+
+        const severity = inspection.severity || {};
+        const severityLevel = typeof severity.severity_level === "string"
+            ? severity.severity_level
+            : "Not available";
 
         document.getElementById("resultSeverity").textContent =
-            inspection.severity || "Unknown";
+            severityLevel.charAt(0).toUpperCase() + severityLevel.slice(1);
+
+        const severityDetails = document.getElementById(
+            "resultSeverityDetails"
+        );
+        if (severityDetails) {
+            const method = severity.severity_method ===
+                "heuristic_area_intensity"
+                ? "Heuristic based on affected area and anomaly intensity"
+                : severity.severity_method || "Method not available";
+            const meanIntensity =
+                typeof severity.mean_anomaly_intensity === "number"
+                    ? severity.mean_anomaly_intensity.toFixed(4)
+                    : "not available";
+            const peakIntensity =
+                typeof severity.peak_anomaly_intensity === "number"
+                    ? severity.peak_anomaly_intensity.toFixed(4)
+                    : "not available";
+            severityDetails.textContent =
+                `${method}; mean intensity ${meanIntensity}, ` +
+                `peak intensity ${peakIntensity}.`;
+        }
 
         const probability = inspection.calibrated_anomaly_probability;
 
         document.getElementById("resultConfidence").textContent =
-            typeof probability === "number"
+            typeof probability === "number" && Number.isFinite(probability)
                 ? `${(probability * 100).toFixed(2)}% (experimental estimate)`
                 : "Not available";
 
         document.getElementById("resultScore").textContent =
-            typeof inspection.anomaly_score === "number"
+            typeof inspection.anomaly_score === "number" &&
+                Number.isFinite(inspection.anomaly_score)
                 ? inspection.anomaly_score.toFixed(4)
                 : "Not available";
 
-        // Remove the old demo disclaimer.
         const demoNote = resultDetails.querySelector(".demo-note");
         if (demoNote) {
             demoNote.remove();
         }
 
-        // Add actual inspection details.
-        let areaElement = document.getElementById("resultAffectedArea");
-
-        if (!areaElement) {
-            areaElement = document.createElement("div");
-            areaElement.id = "resultAffectedArea";
-            areaElement.className = "result-status";
-            resultDetails.appendChild(areaElement);
+        const areaElement = document.getElementById("resultAffectedArea");
+        if (areaElement) {
+            areaElement.textContent =
+                typeof inspection.affected_area_percent === "number" &&
+                    Number.isFinite(inspection.affected_area_percent)
+                    ? inspection.affected_area_percent.toFixed(2) + "%"
+                    : "Not available";
         }
 
-        areaElement.textContent =
-            `Affected Area: ${
-                typeof inspection.affected_area_percent === "number"
-                    ? inspection.affected_area_percent.toFixed(2) + "%"
-                    : "Not available"
-            }`;
+        const reviewReason = document.getElementById("resultReviewReason");
+        if (reviewReason) {
+            reviewReason.textContent = review.review_recommended === true
+                ? "Human review required: " +
+                    (review.review_reason || "reason not provided")
+                : "No human review recommended.";
+        }
 
-        // Explain score limitations honestly.
         let note = document.getElementById("aiResultNote");
 
         if (!note) {
@@ -202,11 +284,10 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         note.textContent =
-            "PatchCore anomaly score is not a probability. " +
-            "The likelihood estimate is experimental, severity is heuristic, " +
-            "and results should be reviewed by an operator.";
+            "PatchCore anomaly score is not a probability. The displayed " +
+            "probability is an experimental anomaly estimate, not prediction " +
+            "reliability. Severity is a heuristic estimate.";
 
-        // Display the actual generated AI images.
         if (inspection.inspection_id) {
             displayInspectionImages(inspection.inspection_id);
         }
@@ -247,16 +328,23 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
+            const requestId = ++activeRequestId;
+            const imageToInspect = selectedImage;
             inspectButton.disabled = true;
             inspectButton.textContent = "AI Inspecting...";
             imageStatus.textContent = "Sending image to PatchCore AI...";
+            imageStatus.style.color = "";
+            resultPlaceholder.hidden = false;
+            resultDetails.hidden = true;
+            setPlaceholder(
+                "Inspection in progress",
+                "PatchCore is analyzing the selected product image."
+            );
 
             try {
-
-                // Send the actual image to FastAPI.
                 const response =
                     await window.PrometheusAPI.uploadInspection(
-                        selectedImage,
+                        imageToInspect,
                         "laptop"
                     );
 
@@ -265,6 +353,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 }
 
                 const inspection = response.inspection;
+                if (!inspection.inspection_id) {
+                    throw new Error("Backend response is missing its inspection ID.");
+                }
+
+                if (
+                    requestId !== activeRequestId ||
+                    imageToInspect !== selectedImage
+                ) {
+                    return;
+                }
 
                 displayInspectionResult(inspection);
 
@@ -275,7 +373,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     productId,
                     productCategory,
                     batchId,
-                    imageName: selectedImage.name,
+                    imageName: imageToInspect.name,
                     inspection
                 });
 
@@ -283,19 +381,23 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 console.error("Inspection failed:", error);
 
-                imageStatus.textContent = "Inspection failed";
-                imageStatus.style.color = "#d9534f";
-
-                alert(
-                    "Could not complete AI inspection.\n\n" +
-                    error.message +
-                    "\n\nCheck that the PROMETHEUS-X backend is running."
-                );
+                if (requestId === activeRequestId) {
+                    imageStatus.textContent =
+                        "Inspection failed: " + error.message;
+                    imageStatus.style.color = "#d9534f";
+                    resultPlaceholder.hidden = false;
+                    setPlaceholder(
+                        "Inspection failed",
+                        error.message + " Check that the backend is running."
+                    );
+                }
 
             } finally {
 
-                inspectButton.disabled = false;
-                inspectButton.textContent = "Start Inspection";
+                if (requestId === activeRequestId) {
+                    inspectButton.disabled = false;
+                    inspectButton.textContent = "Start Inspection";
+                }
 
             }
 

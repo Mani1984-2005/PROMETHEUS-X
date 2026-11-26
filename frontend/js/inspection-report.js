@@ -96,7 +96,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (statusElement) {
             statusElement.textContent = needsReview
-                ? "Pending Review"
+                ? "Review Required"
                 : isAnomaly
                     ? "Anomaly"
                     : "Normal";
@@ -116,7 +116,10 @@ document.addEventListener("DOMContentLoaded", function () {
         setText("reportTime", formatTime(record.timestamp));
         setText("reportInspector", user || "Operator");
 
-        setText("reportAnomaly", isAnomaly ? "Anomaly Detected" : "Normal");
+        setText(
+            "reportAnomaly",
+            isAnomaly ? "Anomaly Detected" : "Normal"
+        );
         setText(
             "reportSeverity",
             severity.severity_level
@@ -125,21 +128,32 @@ document.addEventListener("DOMContentLoaded", function () {
                 : "None"
         );
         setText(
+            "reportSeverityReason",
+            severity.severity_method === "heuristic_area_intensity"
+                ? "Heuristic based on affected area and anomaly intensity"
+                : severity.severity_method || "Not available"
+        );
+        setText(
             "reportConfidence",
-            typeof inspection.calibrated_anomaly_probability === "number"
+            typeof inspection.calibrated_anomaly_probability === "number" &&
+                Number.isFinite(
+                    inspection.calibrated_anomaly_probability
+                )
                 ? (inspection.calibrated_anomaly_probability * 100).toFixed(2) +
-                    "% (experimental)"
+                    "% (experimental estimate)"
                 : "Not available"
         );
         setText(
             "reportScore",
-            typeof inspection.anomaly_score === "number"
+            typeof inspection.anomaly_score === "number" &&
+                Number.isFinite(inspection.anomaly_score)
                 ? inspection.anomaly_score.toFixed(4)
                 : "Not available"
         );
         setText(
             "reportArea",
-            typeof inspection.affected_area_percent === "number"
+            typeof inspection.affected_area_percent === "number" &&
+                Number.isFinite(inspection.affected_area_percent)
                 ? inspection.affected_area_percent.toFixed(2) + "%"
                 : "Not available"
         );
@@ -150,10 +164,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 : "No shift detected"
         );
 
-        setText(
-            "reportReviewStatus",
-            needsReview ? "Review recommended" : "Not required"
-        );
+        setText("reportReviewStatus", needsReview
+            ? "Review required"
+            : "Not required");
         setText("reportReviewedBy", "--");
         setText("reportReviewDate", "--");
         setText(
@@ -173,12 +186,25 @@ document.addEventListener("DOMContentLoaded", function () {
             "heatmap",
             "AI anomaly heatmap"
         );
+        setImage(
+            "reportOverlayImage",
+            record.inspection_id,
+            "overlay",
+            "Predicted-region defect overlay"
+        );
+        setImage(
+            "reportMaskImage",
+            record.inspection_id,
+            "mask",
+            "Predicted anomaly mask"
+        );
 
         if (note) {
             note.textContent =
                 "Live report generated from the authenticated FastAPI backend. " +
-                "Anomaly likelihood and severity are experimental/heuristic; " +
-                "operator review is recommended.";
+                "The probability is an experimental anomaly estimate, not " +
+                "prediction reliability. Severity is heuristic; operator " +
+                "review is recommended.";
         }
     }
 

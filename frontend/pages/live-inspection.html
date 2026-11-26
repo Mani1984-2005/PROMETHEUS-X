@@ -223,12 +223,17 @@
                         </div>
 
                         <div class="result-status">
+                            <span>PatchCore Classification</span>
+                            <strong id="resultModelClass">--</strong>
+                        </div>
+
+                        <div class="result-status">
                             <span>Severity</span>
                             <strong id="resultSeverity">--</strong>
                         </div>
 
                         <div class="result-status">
-                            <span>Confidence</span>
+                            <span>Experimental Anomaly Probability</span>
                             <strong id="resultConfidence">--</strong>
                         </div>
 
@@ -237,9 +242,20 @@
                             <strong id="resultScore">--</strong>
                         </div>
 
+                        <div class="result-status">
+                            <span>Affected Area</span>
+                            <strong id="resultAffectedArea">Not available</strong>
+                        </div>
+
+                        <p id="resultSeverityDetails"></p>
+                        <p id="resultReviewReason"></p>
+
                         <p class="demo-note">
-                            Demonstration interface — actual AI results
-                            will be connected through the backend.
+                            Image uploads are sent to the backend for
+                            PatchCore inference. The current model supports
+                            screw images only; product ID, category, and
+                            batch fields are not sent with the inference
+                            request.
                         </p>
 
                     </div>

@@ -25,7 +25,13 @@
         <aside class="sidebar">
 
             <div class="brand">
-                <div class="brand-icon">P</div>
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40">
+                        <path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4.5 4.5M27.5 27.5 32 32M32 8l-4.5 4.5M12.5 27.5 8 32"/>
+                        <circle cx="20" cy="20" r="10"/>
+                        <circle class="brand-core" cx="20" cy="20" r="3"/>
+                    </svg>
+                </div>
                 <div>
                     <h2>PROMETHEUS-X</h2>
                     <p>INDUSTRIAL INTELLIGENCE</p>
@@ -61,7 +67,7 @@
 
             <div class="sidebar-bottom">
 
-    <a href="my-profile.html" class="sidebar-profile-card">
+    <a href="pages/my-profile.html" class="sidebar-profile-card">
         <div class="sidebar-profile-avatar">VM</div>
 
         <div class="sidebar-profile-info">
@@ -92,7 +98,7 @@
                         <span class="status-dot"></span>
                         System Online
                     </span>
-                    <div class="profile-circle">A</div>
+                    <a class="profile-circle" href="pages/my-profile.html" aria-label="Open profile">A</a>
                 </div>
             </header>
 
@@ -115,7 +121,11 @@
                     <div class="kpi-card">
                         <div class="kpi-top">
                             <span>Total Tested</span>
-                            <span class="kpi-icon blue-icon">T</span>
+                            <span class="kpi-icon blue-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 19V8l8-4 8 4v11M8 19v-7m4 7v-7m4 7v-7"/>
+                                </svg>
+                            </span>
                         </div>
                         <h3 id="totalTested">1,248</h3>
                         <p>Products inspected</p>
@@ -124,7 +134,12 @@
                     <div class="kpi-card">
                         <div class="kpi-top">
                             <span>Passed / Normal</span>
-                            <span class="kpi-icon green-icon">P</span>
+                            <span class="kpi-icon green-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="8"/>
+                                    <path d="m8.5 12 2.2 2.2 4.8-5"/>
+                                </svg>
+                            </span>
                         </div>
                         <h3 id="totalPassed">1,186</h3>
                         <p>Normal products</p>
@@ -133,7 +148,12 @@
                     <div class="kpi-card">
                         <div class="kpi-top">
                             <span>Anomalies</span>
-                            <span class="kpi-icon red-icon">!</span>
+                            <span class="kpi-icon red-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3 2.8 20h18.4L12 3Z"/>
+                                    <path d="M12 9v5m0 3v.2"/>
+                                </svg>
+                            </span>
                         </div>
                         <h3 id="totalAnomalies">42</h3>
                         <p>Detected irregularities</p>
@@ -142,7 +162,12 @@
                     <div class="kpi-card">
                         <div class="kpi-top">
                             <span>Pending Review</span>
-                            <span class="kpi-icon orange-icon">R</span>
+                            <span class="kpi-icon orange-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="8"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
+                            </span>
                         </div>
                         <h3 id="pendingReview">20</h3>
                         <p>Awaiting inspector review</p>
@@ -164,20 +189,22 @@
                             <a href="pages/inspection-records.html">View All</a>
                         </div>
 
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Inspection ID</th>
-                                    <th>Result</th>
-                                    <th>Time</th>
-                                </tr>
-                            </thead>
-                            <tbody id="recentTestsBody">
-                                <tr>
-                                    <td colspan="3">Loading inspections...</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Inspection ID</th>
+                                        <th>Result</th>
+                                        <th>Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recentTestsBody">
+                                    <tr>
+                                        <td colspan="3">Loading inspections...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
                     </section>
 
 

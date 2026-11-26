@@ -275,6 +275,10 @@
     margin-bottom: 10px;
 }
 
+.result-placeholder[hidden] {
+    display: none;
+}
+
 .result-placeholder h4 {
     color: var(--text-dark);
     font-size: 15px;

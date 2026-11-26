@@ -12,6 +12,9 @@ from google.auth.exceptions import GoogleAuthError
 from requests.exceptions import RequestException
 import uuid
 
+from backend.app.services.confidence_service import (
+    ConfidenceCalibratorUnavailableError,
+)
 from backend.app.services.model_service import anomaly_model
 from backend.app.services.feedback_service import save_inspection_feedback
 from backend.app.services.inspection_history_service import (
@@ -125,7 +128,13 @@ async def upload_image(
     image.save(saved_path, format="JPEG", quality=95)
 
     # Run actual PatchCore inference.
-    result = anomaly_model.predict(image)
+    try:
+        result = anomaly_model.predict(image)
+    except ConfidenceCalibratorUnavailableError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error),
+        ) from error
     result["source"] = source
 
     # Save completed inspection to persistent history.

@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function statusLabel(status) {
         if (status === "anomaly") return "Anomaly";
-        if (status === "pending") return "Pending Review";
+        if (status === "pending") return "Review Required";
         return "Normal";
     }
 

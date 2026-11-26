@@ -44,21 +44,6 @@ app.add_middleware(
     same_site="lax",
     https_only=False,
 )
-# Allow the local React/Vite frontend to communicate with FastAPI.
-app.add_middleware(
-    CORSMiddleware,
- allow_origins=[
-    "http://localhost:5173",
-    "http://127.0.0.1:5173",
-    "http://localhost:5500",
-    "http://127.0.0.1:5500",
-],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-
 # Register API routes.
 app.include_router(router)
 
@@ -84,3 +69,18 @@ def health():
             "loaded" if anomaly_model.model is not None else "not_loaded"
         )
     }
+
+
+# Wrap the complete app so unhandled error responses also receive CORS headers.
+app = CORSMiddleware(
+    app=app,
+    allow_origins=[
+        "http://127.0.0.1:5500",
+        "http://localhost:5500",
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
